@@ -44,16 +44,20 @@ const patternSteps: Record<string, number> = {
 }
 let input = 'brrgoooogrovgvrovoobovrrorogbbvbovrvvoobgvobrvorgbvorgbvooorrbbvbboorvrbrbbgoogorvogrgvvobvbovogvrogooobbgoggroorrobrvobvbborbboovobvgvgvobovrrovvgggrorobvrggorgoggrrovobgrborrorggrgvoborrbggvorgvgooobooogbrrgvvvgbovvbgrgobrvvogbrvvoggvgogbogbogvbrvorbvorvoobobvgobvgbvrgorbobrogggrgogovrobbrgrgrgogbgogvovbvboorgbvgbvvbogvrgggvorvoggvbrrrrgbvbgbboobborbovgogvoobgbgrborgooogvvrrbvovobbvgvgvbovovgbrvbggvrogrovvbgbvbgobobbrbrorrbobvbbgorogggoggggovrbbobvvrvvbbrogobgvrvrbrvgvvggoorrbbogbvrrrbbogrggoborgrobvoobbgvbgbgogvvbvbvbvrrvorbrbbbggvgbggggbvobobogrvvbrgrobvvgoggbbvrgbbrogrooobvoogoovbvovbvobovbgoobvogvovborvrvrorgooorbogggoooggogbrvvgovrbbvborovbbvrrbvvgoggrgvoggbrbobgoggorgbgvgggooovooroorobgooggbobogvoooggogorggorgovgovgoboooggbgoggbgogobrggrovgbrovrgvovvvorogoobgovbrvvogbvbrgborooogrbbovgrbborvorgvgbbooogrvgborvbgvvvrrboorggoggrorogbvroggobovvgbgvvbgrvrobovvrggbovvvrobboogovvgbgogvgbbgobbbbgbg';
 
-let currentIndex = 0;
-// r + b = 'rb' => 4 -> currentIndex += 4; b + r = 'br' => 2 -> currentIndex = (currentIndex + 2)%6
-pattern[currentIndex] + input[0]
-let distance = 0;
-for(const c of input) {
-    let steps = patternSteps[pattern[currentIndex] + c];
-    distance += steps;
-    currentIndex = (currentIndex + steps) % 6;
+function calculateDistance(input: string): number {
+    let currentIndex = 0;
+    // r + b = 'rb' => 4 -> currentIndex += 4; b + r = 'br' => 2 -> currentIndex = (currentIndex + 2)%6
+    pattern[currentIndex] + input[0]
+    let distance = 0;
+    for(const c of input) {
+        let steps = patternSteps[pattern[currentIndex] + c];
+        distance += steps;
+        currentIndex = (currentIndex + steps) % 6;
+    }
+    return distance;
 }
-console.log(distance);
+
+console.log(`Part 1: ${calculateDistance(input)}`);
 
 const bestPattern: Record<string, number> = {
     r: 0,
@@ -63,16 +67,8 @@ const bestPattern: Record<string, number> = {
     y: 4,
     o: 5
 };
-input = input.split('').sort((a, b) => {
+const modifiedInput = input.split('').sort((a, b) => {
     return (bestPattern[a]) - (bestPattern[b])
-}).join('')
+}).join('');
 
-currentIndex = 0;
-pattern[currentIndex] + input[0]
-distance = 0;
-for(const c of input) {
-    let steps = patternSteps[pattern[currentIndex] + c];
-    distance += steps;
-    currentIndex = (currentIndex + steps) % 6;
-}
-console.log(distance);
+console.log(`Part 2: ${calculateDistance(modifiedInput)}`);
